@@ -17,7 +17,14 @@ public:
    MainWindow(QWidget *parent = nullptr);
    ~MainWindow();
 
+private slots:
+   void OnStartStopConnection();
+   void OnClearLogs();
+
 private:
+   void Log(const QString& message);
+
    Ui::MainWindow *ui;
+   bool serverStarted = false;
 };
 #endif // MAINWINDOW_H
