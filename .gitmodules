@@ -1,0 +1,3 @@
+[submodule "libs/NetworkToolsLib"]
+	path = libs/NetworkToolsLib
+	url = https://github.com/MickaelOnTheWave/NetworkToolsLib.git

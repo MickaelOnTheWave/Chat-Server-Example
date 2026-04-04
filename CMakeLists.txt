@@ -19,11 +19,13 @@ set(PROJECT_SOURCES
      src/MainWindow.ui
 )
 
+add_subdirectory(libs)
+
 add_executable(SimpleServer
    ${PROJECT_SOURCES}
 )
 
-target_link_libraries(SimpleServer PRIVATE Qt5::Widgets)
+target_link_libraries(SimpleServer PRIVATE Qt5::Widgets NetworkToolsLib)
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
 # If you are developing for iOS or macOS you should consider setting an
