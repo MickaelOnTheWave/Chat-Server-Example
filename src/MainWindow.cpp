@@ -1,25 +1,7 @@
 #include "MainWindow.h"
 #include "./ui_MainWindow.h"
 
-
-bool NetworkServer::Start(const std::string& address, const unsigned int port)
-{
-   return true;
-}
-
-bool NetworkServer::Stop()
-{
-   return true;
-}
-
-void NetworkServer::SetHandlers(ConnectionHandler _connectHandler, ConnectionHandler _disconnectHandler, ReceivedDataHandler _receivedHandler)
-{
-   connectHandler = _connectHandler;
-   disconnectHandler = _disconnectHandler;
-   dataReceivedHandler = _receivedHandler;
-}
-
-/********/
+#include "PosixTcpServer.h"
 
 MainWindow::MainWindow(QWidget *parent)
    : QMainWindow(parent)
@@ -27,7 +9,7 @@ MainWindow::MainWindow(QWidget *parent)
 {
    ui->setupUi(this);
 
-   server = std::make_unique<NetworkServer>();
+   server = std::make_unique<PosixTcpServer>();
 
    auto connectHandler = [this](const std::string& client)
    {

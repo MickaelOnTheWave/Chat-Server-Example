@@ -3,29 +3,13 @@
 
 #include <QMainWindow>
 
+#include "AbstractServer.h"
+
 QT_BEGIN_NAMESPACE
 namespace Ui {
 class MainWindow;
 }
 QT_END_NAMESPACE
-
-class NetworkServer
-{
-public:
-   using ConnectionHandler = std::function<void(const std::string&)>;
-   using ReceivedDataHandler = std::function<void(const std::string&, std::vector<uint8_t>)>;
-
-   bool Start(const std::string& address, const unsigned int port);
-   bool Stop();
-
-   void SetHandlers(ConnectionHandler _connectHandler, ConnectionHandler _disconnectHandler,
-                    ReceivedDataHandler _receivedHandler);
-
-private:
-   ConnectionHandler connectHandler;
-   ConnectionHandler disconnectHandler;
-   ReceivedDataHandler dataReceivedHandler;
-};
 
 class MainWindow : public QMainWindow
 {
@@ -48,6 +32,6 @@ private:
 
    Ui::MainWindow *ui;
    bool serverStarted = false;
-   std::unique_ptr<NetworkServer> server;
+   std::unique_ptr<AbstractServer> server;
 };
 #endif // MAINWINDOW_H
