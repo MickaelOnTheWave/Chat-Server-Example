@@ -1,3 +1,6 @@
 [submodule "libs/NetworkToolsLib"]
 	path = libs/NetworkToolsLib
 	url = https://github.com/MickaelOnTheWave/NetworkToolsLib.git
+[submodule "libs/BasicToolsLib"]
+	path = libs/BasicToolsLib
+	url = git@github.com:MickaelOnTheWave/BasicToolsLib.git
