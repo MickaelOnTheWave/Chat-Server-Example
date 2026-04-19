@@ -13,19 +13,23 @@ MainWindow::MainWindow(QWidget *parent)
 
    auto connectHandler = [this](const std::string& client)
    {
-      OnClientConnected(client.c_str());
+      QMetaObject::invokeMethod(this, "OnClientConnected", Qt::QueuedConnection, Q_ARG(const QString&, client.c_str()));
    };
    auto disconnectHandler = [this](const std::string& client)
    {
-      OnClientDisconnected(client.c_str());
+      QMetaObject::invokeMethod(this, "OnClientDisconnected", Qt::QueuedConnection, Q_ARG(const QString&, client.c_str()));
    };
    auto dataReceivedHandler = [this](const std::string& client, const std::vector<uint8_t>& buffer)
    {
       QByteArray qBuffer;
       qBuffer.resize(buffer.size());
       for (int i=0; i<buffer.size(); ++i)
-         qBuffer.append(buffer[i]);
-      OnClientDataReceived(client.c_str(), qBuffer);
+         qBuffer[i] = buffer[i];
+      qBuffer.append('\0');
+
+      QMetaObject::invokeMethod(this, "OnClientDataReceived", Qt::QueuedConnection,
+                                 Q_ARG(const QString&, client.c_str()),
+                                 Q_ARG(const QByteArray&, qBuffer));
    };
    server->SetHandlers(connectHandler, disconnectHandler, dataReceivedHandler);
 
@@ -35,6 +39,7 @@ MainWindow::MainWindow(QWidget *parent)
 
 MainWindow::~MainWindow()
 {
+   server->Stop();
    delete ui;
 }
 
@@ -87,6 +92,9 @@ void MainWindow::OnClientDisconnected(const QString& clientAddress)
 void MainWindow::OnClientDataReceived(const QString& clientAddress, const QByteArray& data)
 {
    Log(QString("Received from %1 : [%2]").arg(clientAddress, data.toHex(' ').constData()));
+
+   const QString prettyMessage(data);
+   Log(QString("%1 : %2").arg(clientAddress, prettyMessage));
 }
 
 void MainWindow::Log(const QString& message)
