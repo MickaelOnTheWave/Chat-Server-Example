@@ -36,6 +36,10 @@ MainWindow::MainWindow(QWidget *parent)
 
    connect(ui->startStopButton, &QPushButton::clicked, this, &MainWindow::OnStartStopConnection);
    connect(ui->clearLogButton, &QPushButton::clicked, this, &MainWindow::OnClearLogs);
+   connect(ui->clientDisconnectButton, &QPushButton::clicked, this, &MainWindow::OnDisconnectClient);
+   connect(ui->clientDisconnectAllButton, &QPushButton::clicked, this, &MainWindow::OnDisconnectAllClients);
+   connect(ui->sendButton, &QPushButton::clicked, this, &MainWindow::OnSend);
+   connect(ui->sendAllButton, &QPushButton::clicked, this, &MainWindow::OnSendToAll);
 }
 
 MainWindow::~MainWindow()
@@ -78,6 +82,24 @@ void MainWindow::OnStartStopConnection()
 void MainWindow::OnClearLogs()
 {
    ui->logEdit->clear();
+}
+
+void MainWindow::OnDisconnectClient()
+{
+}
+
+void MainWindow::OnDisconnectAllClients()
+{
+}
+
+void MainWindow::OnSend()
+{
+
+}
+
+void MainWindow::OnSendToAll()
+{
+
 }
 
 void MainWindow::OnClientConnected(const QString& clientAddress)
