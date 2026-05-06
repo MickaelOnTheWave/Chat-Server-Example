@@ -22,6 +22,7 @@ public:
 private slots:
    void OnStartStopConnection();
    void OnClearLogs();
+
    void OnClientConnected(const QString& clientAddress);
    void OnClientDisconnected(const QString& clientAddress);
    void OnClientDataReceived(const QString& clientAddress, const QByteArray& data);

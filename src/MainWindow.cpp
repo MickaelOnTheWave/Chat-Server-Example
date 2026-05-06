@@ -32,6 +32,7 @@ MainWindow::MainWindow(QWidget *parent)
                                  Q_ARG(const QByteArray&, qBuffer));
    };
    server->SetHandlers(connectHandler, disconnectHandler, dataReceivedHandler);
+   server->SetWaitTime(std::chrono::milliseconds(10));
 
    connect(ui->startStopButton, &QPushButton::clicked, this, &MainWindow::OnStartStopConnection);
    connect(ui->clearLogButton, &QPushButton::clicked, this, &MainWindow::OnClearLogs);
@@ -91,7 +92,8 @@ void MainWindow::OnClientDisconnected(const QString& clientAddress)
 
 void MainWindow::OnClientDataReceived(const QString& clientAddress, const QByteArray& data)
 {
-   Log(QString("Received from %1 : [%2]").arg(clientAddress, data.toHex(' ').constData()));
+   if (ui->rawDataBox->isChecked())
+      Log(QString("Received from %1 : [%2]").arg(clientAddress, data.toHex(' ').constData()));
 
    const QString prettyMessage(data);
    Log(QString("%1 : %2").arg(clientAddress, prettyMessage));
