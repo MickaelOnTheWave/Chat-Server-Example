@@ -86,30 +86,62 @@ void MainWindow::OnClearLogs()
 
 void MainWindow::OnDisconnectClient()
 {
+   const QString selectedClient = ui->clientView->currentItem()->text();
+   const bool ok = server->DisconnectClient(selectedClient.toStdString());
+   if (ok)
+      OnClientDisconnected(selectedClient);
+   else
+      Log("Error trying to disconnect client " + selectedClient + ".");
 }
 
 void MainWindow::OnDisconnectAllClients()
 {
+   const bool ok = server->DisconnectAllClients();
+   if (ok)
+   {
+      Log("Disconnected all clients.");
+      ui->clientView->clear();
+   }
+   else
+      Log("Error trying to disconnect all clients.");
+
 }
 
 void MainWindow::OnSend()
 {
-
+   const QString client = ui->clientView->currentItem()->text();
+   const DataFrame data = CreateDataBuffer(ui->messageEdit->text());
+   const bool ok = server->Send(client.toStdString(), data);
+   if (!ok)
+      Log("Error trying to send message");
 }
 
 void MainWindow::OnSendToAll()
 {
+   const DataFrame data = CreateDataBuffer(ui->messageEdit->text());
 
+   for (int i=0; i<ui->clientView->count(); ++i)
+   {
+      const QString client = ui->clientView->item(i)->text();
+      const bool ok = server->Send(client.toStdString(), data);
+      if (!ok)
+         Log("Error trying to send message to " + client);
+   }
 }
 
 void MainWindow::OnClientConnected(const QString& clientAddress)
 {
    Log("Connection received from " + clientAddress);
+   ui->clientView->addItem(clientAddress);
 }
 
 void MainWindow::OnClientDisconnected(const QString& clientAddress)
 {
    Log(clientAddress + " disconnected");
+
+   const int itemRow = FindRowInClientView(clientAddress);
+   auto itemWidget = ui->clientView->takeItem(itemRow);
+   delete itemWidget;
 }
 
 void MainWindow::OnClientDataReceived(const QString& clientAddress, const QByteArray& data)
@@ -129,4 +161,25 @@ void MainWindow::Log(const QString& message)
 QString MainWindow::GetConnectionDescription() const
 {
    return ui->ipEdit->text() + ":" + QString::number(ui->portBox->value());
+}
+
+int MainWindow::FindRowInClientView(const QString& label)
+{
+   for (int i=0; i<ui->clientView->count(); ++i)
+   {
+      auto itemWidget = ui->clientView->item(i);
+      if (itemWidget->text() == label)
+         return i;
+   }
+   return -1;
+}
+
+DataFrame MainWindow::CreateDataBuffer(const QString& message) const
+{
+   const QByteArray qBuffer = message.toUtf8();
+   DataFrame buffer;
+   buffer.resize(qBuffer.size());
+   for (int i=0; i<qBuffer.size(); ++i)
+      buffer[i] = qBuffer[i];
+   return buffer;
 }

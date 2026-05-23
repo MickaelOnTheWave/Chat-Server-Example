@@ -35,6 +35,9 @@ private:
    void Log(const QString& message);
    QString GetConnectionDescription() const;
 
+   int FindRowInClientView(const QString& label);
+   DataFrame CreateDataBuffer(const QString& message) const;
+
    Ui::MainWindow *ui;
    bool serverStarted = false;
    std::unique_ptr<AbstractServer> server;
